@@ -130,7 +130,7 @@ class S2SVisualFeatureExtractor(nn.Module):
     Output: (B, 1, T, D) where D = 512 for the default ResNet-18 backbone
 
     Unlike the original clip-level S2SNet, this variant applies the S2S
-    aggregation window around every frame so it can feed AVAPT's sequence
+    aggregation window around every frame so it can feed V2N's sequence
     transcribers. The slope prior is preserved, but resized dynamically to match
     the feature-map resolution used in this project.
     """

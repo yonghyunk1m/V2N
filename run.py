@@ -1,5 +1,5 @@
 """
-run.py — Single entry point for the full AVAPT pipeline.
+run.py — Single entry point for the full V2N pipeline.
 
 Hydra composes the config, then stages listed in cfg.stages are executed
 in pipeline order.

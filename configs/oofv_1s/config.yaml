@@ -24,7 +24,7 @@ defaults:
   - eval: default
   - _self_  # This file's values take precedence over sub-configs above
 
-# Prevent Hydra from changing the working directory (keep cwd at AVAPT-refactor/)
+# Prevent Hydra from changing the working directory (keep cwd at V2N/)
 hydra:
   run:
     dir: ${output_dir}
