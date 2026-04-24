@@ -36,8 +36,8 @@ pip install -r requirements.txt
 
 ### Data
 
-- **PianoVAM v1.1** — https://zenodo.org/ (search "PianoVAM")
-- **R3** — Rach3 dataset ; follow its original distribution channel.
+- **PianoVAM v1.1** — https://huggingface.co/datasets/PianoVAM/PianoVAM_v1
+- **R3** — Rach3 dataset; follow its original distribution channel.
 
 Point `configs/oofv_1s/config.yaml` → `data_dir` at the local dataset root.
 
