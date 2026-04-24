@@ -1,0 +1,16 @@
+# feature_extractor:
+#   _target_: model.module.VisualFeatureExtractor
+#   backbone_name: convnext_tiny.fb_in22k
+#   pretrained: true
+#   grad_sampling: 0.2
+feature_extractor:
+  _target_: model.module.S2SVisualFeatureExtractor
+  grad_sampling: 0.5
+
+transcriber:
+  _target_: model.transcriber.Transcriber_OnsetOffsetFrameVelocity
+  num_classes: 88
+  dim: 512
+  dropout: 0.5
+  conformer_depth: 3
+  conformer_kernel_size: 31

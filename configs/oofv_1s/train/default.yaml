@@ -1,0 +1,65 @@
+# Resume from a specific checkpoint directory.
+# If null, auto-detects the last checkpoint in output_dir (if any).
+resume_ckpt: null
+
+# Distributed launch options.
+# Set num_processes > 1 to relaunch training with torch.distributed.run.
+launcher:
+  num_processes: 1
+  cuda_visible_devices: null   # e.g. [0, 1]
+  master_port: null            # null is fine; torchrun --standalone picks a free local port
+
+# HF TrainingArguments
+trainer:
+  max_steps: 100000
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.05
+  lr_scheduler_type: cosine
+  bf16: true
+  eval_strategy: steps
+  eval_steps: 500
+  save_strategy: steps
+  save_steps: 500
+  save_total_limit: 2
+  load_best_model_at_end: false
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  logging_steps: 50
+  report_to: [wandb]
+  torch_compile: true
+  ddp_find_unused_parameters: null
+  ddp_backend: null
+
+# Multi-task loss
+# Keys must match both model output keys and label keys (no mapping).
+loss:
+  _target_: criterions.multitask.MultiTaskLoss
+  weights:
+    onset: 2.0
+    offset: 1.0
+    frame: 1.0
+    velocity: 1.0
+
+
+# Callbacks — list of Hydra-instantiable callback configs.
+# Shared args (model_unwrapped, decoder, val_dataset, gt_dir, fps, min_midi)
+# are injected automatically by train.py; only specify callback-specific params.
+callbacks:
+  - _target_: callbacks.eval.EvalCallback
+    every_n_evals: 2
+    onset_tolerance: 0.05
+    offset_ratio: 0.2          # for note-with-offsets metrics (mir_eval default)
+    velocity_tolerance: 0.1    # for note-with-velocity metrics
+    # MIDI offset semantics for callback-time raw MIDI evaluation.
+    # Keep this in sync with cfg.eval.offset_mode unless you intentionally want
+    # training-time eval and standalone midi_eval.py to use different rules.
+    # - key_press: physical key-release offsets (default)
+    # - pedal: sustain-pedal-extended offsets
+    offset_mode: key_press
+    stitch_strategy: 'center'
+  - _target_: callbacks.viz.VizCallback
+    every_n_evals: 2
+    max_songs: 4

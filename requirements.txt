@@ -1,0 +1,17 @@
+torch>=2.1
+torchvision
+timm>=0.9
+hydra-core>=1.3
+omegaconf
+transformers>=4.40
+safetensors
+mir_eval>=0.7
+pretty_midi
+numpy
+scipy
+pandas
+h5py
+pillow
+opencv-python
+tqdm
+wandb
