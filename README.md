@@ -18,11 +18,27 @@ This repository is anonymized for double-blind review.
 ├── run.py                  Hydra pipeline launcher (preprocess → train → predict → midi_eval)
 ├── checkpoints/
 │   └── v2n_pianovam.safetensors     Trained V2N PianoVAM weights (OOFV, 1s window, bfloat16)
-└── predicted_midi/
-    ├── pianovam_test/  (9 files)    V2N predictions on PianoVAM v1.1 test split
-    ├── r3s_test/       (74 files)   V2N predictions on R3s test split
-    └── r3x_test/       (107 files)  V2N predictions on R3x test split
+├── predicted_midi/
+│   ├── pianovam_test/  (9 files)    V2N predictions on PianoVAM v1.1 test split
+│   ├── r3s_test/       (74 files)   V2N predictions on R3s test split
+│   └── r3x_test/       (107 files)  V2N predictions on R3x test split
+└── r3_package/                      R3 dataset setup + video–MIDI sync analysis
+    ├── sync_analysis.json           Per-file sync offsets for all 895 R3 files
+    ├── README.md                    R3 setup, sync method, training/eval commands
+    ├── setup_r3_data.sh             Symlink R3 data into V2N layout
+    ├── create_synccorrected_train.py  Sync-corrected TRAIN + original TEST split
+    ├── eval_r3.sh                   Run V2N eval on R3s + R3x test sets
+    └── merge_r3_zenodo.py           PPAN-style combined R3s+R3x training data
 ```
+
+## R3 dataset setup and sync analysis
+
+The discussion section of the paper reports systematic video–MIDI synchronization
+issues in 70 of 895 R3 files (7.8%), measured by cross-correlating MIDI onset
+impulse trains with video audio energy (10 ms resolution, ±3 s search). Per-file
+offsets, the analysis method, and the scripts for setting up R3 with optional
+sync-corrected training labels are in [`r3_package/`](r3_package/). See
+[`r3_package/README.md`](r3_package/README.md) for the full reproduction recipe.
 
 ## Reproducing paper results
 
