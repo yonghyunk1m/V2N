@@ -1,0 +1,66 @@
+_target_: data.dataset.VPTDataset
+
+# Preprocessed data location (relative → resolved under data_dir)
+data_dir: processed_v2
+hdf5_filename: pianovam_v2.hdf5
+
+fps: 25
+min_midi: 21            # A0
+max_midi: 108           # C8
+# Per-split labeler overrides below (see train.labeler).
+
+# DataLoader (shared across splits)
+dataloader:
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: false
+
+train:
+  split: [train, ext-train]
+  coverage_seconds: null   # null = use the full song as coverage
+  segment_seconds: 1.0     # per-segment model input length
+  segment_stride_frames: 1  # step between neighboring segments inside the coverage
+  batch_size: 16
+  shuffle: true
+  labeler:
+    _target_: data.midi.LinearLabeler
+    lenience: 2
+    smooth_keys: [onset, frame]
+  transform:
+    _target_: data.augment.AlbumentationsVideoTransform
+    spatial_jitter: false
+    brightness_jitter: true
+    rand_rotate: true
+    rand_erase: true
+    gaussian_noise: true
+    spatial_jitter_scale: [0.96, 1.001]
+    brightness: 0.1
+    brightness_p: 0.4
+    rotation_degrees: 0.2
+    rotation_p: 0.4
+    rand_erase_p: 0.5
+    erase_scale: [0.02, 0.33]
+    erase_ratio: [0.3, 3.3]
+    erase_value: 0.0
+    gaussian_noise_p: 0.4
+    gaussian_noise_sigma: 0.1
+
+val:
+  split: valid
+  coverage_seconds: 10.0   # centered subset of each song used to build segments
+  segment_seconds: 1.0     # per-segment model input length
+  segment_stride_seconds: 1.0  # step between neighboring segments inside the coverage
+  batch_size: 2
+  shuffle: false
+  transform:
+    _target_: data.augment.IdentityClipTransform
+
+test:
+  split: test
+  coverage_seconds: null   # null = use the full song as coverage
+  segment_seconds: 1.0     # per-segment model input length
+  segment_stride_seconds: 0.5  # step between neighboring segments inside the coverage
+  batch_size: 2
+  shuffle: false
+  transform:
+    _target_: data.augment.IdentityClipTransform

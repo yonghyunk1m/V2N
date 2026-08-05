@@ -1,0 +1,28 @@
+# Preprocess config: Video → HDF5.
+# Paths: relative → resolved under data_dir, absolute → used as-is.
+# TSV files are assumed to already exist under data_dir.
+
+video:
+  hdf5_filename: pianovam_v2.hdf5
+  metadata: metadata.json
+  output_dir: processed_v2
+
+  splits:
+    - train
+    - test
+    - valid
+    - ext-train
+
+  target_fps: 25
+  height: 144
+  width: 800
+  bottom_margin: 100
+  grayscale: true
+  jpeg_quality: 95
+  workers: 8
+
+  # Debug mode: process only 1 sample per split
+  debug: false
+  # Save example PNG frame + short MP4 clip per split
+  save_examples: false
+  example_frames: 75

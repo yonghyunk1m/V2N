@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pkl
+outputs/
+.hydra/
+wandb/
+*.log
+.DS_Store

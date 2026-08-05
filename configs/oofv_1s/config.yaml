@@ -1,0 +1,35 @@
+# configs/oofv_1s/config.yaml — Main pipeline config.
+#
+# Usage: python run.py --config-path configs/oofv_1s
+name: visual-onsetoffsetframevelocity-s2s-1s-b16-aug1-100k-lr5e4-w2111-gradsampling05
+# Checkpoints, logs, predictions are all saved under this directory.
+# To resume a previous run, set this to that run's output_dir.
+# Existing checkpoints and wandb runs are auto-detected and resumed.
+output_dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}/${name}
+
+data_dir: /path/to/PianoVAM_v1.1
+
+# wandb settings (only used when report_to includes "wandb")
+wandb:
+  project: visual_piano_transcription
+  # name: defaults to cfg.name if omitted
+  id: null                  # set to resume a specific wandb run
+
+defaults:
+  - preprocess: default
+  - dataset: default
+  - model: default
+  - train: default
+  - eval: default
+  - _self_  # This file's values take precedence over sub-configs above
+
+# Prevent Hydra from changing the working directory (keep cwd at V2N/)
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false
+
+# Ordered pipeline stage list.
+# Available stages: [download, preprocess, train, predict, midi_eval]
+stages: [train, predict, midi_eval]

@@ -1,0 +1,33 @@
+# Core / model
+torch>=2.1
+torchvision
+timm>=0.9
+safetensors
+
+# Config, training loop, logging
+hydra-core>=1.3
+omegaconf
+transformers>=4.40
+accelerate
+wandb
+
+# Data loading / augmentation
+albumentations
+opencv-python
+pillow
+h5py
+numpy
+scipy
+
+# Audio (used during dataset loading / preprocessing)
+librosa
+soundfile
+
+# MIDI I/O and evaluation
+mido
+mir_eval>=0.7
+
+# Dataset download + visualization
+huggingface_hub
+matplotlib
+tqdm

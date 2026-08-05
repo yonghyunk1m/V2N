@@ -1,0 +1,43 @@
+# configs/oofv_1s/eval/default.yaml — Predict & evaluation settings.
+#
+# predict: coverage/segment inference settings.
+# midi_eval: mir_eval metric settings.
+# Shared by predict.py, midi_eval.py, and callbacks/eval.py.
+
+# Checkpoint path for evaluation / prediction.
+# If null, auto-detects the last checkpoint in output_dir.
+eval_ckpt: null
+eval_dir: ${output_dir}/eval
+
+# ── MIDI paths ────────────────────────────────────────────────────────
+
+pred_dir: ${.eval_dir}/pred_midi
+gt_dir: ${data_dir}/MIDI
+coverage_manifest: ${.eval_dir}/predict_manifest.json
+midi_eval_output: ${.eval_dir}/midi_eval.json
+
+decoding:
+  _target_: model.decoding.NoteDecoder
+  onset_threshold: 0.5
+  frame_threshold: 0.5
+  prefer_onset_predictions: true
+  prefer_offset_predictions: true
+  
+# ── Predict ────────────────────────────────────────────────────────────
+# split: uses dataset.test config (dataset/default.yaml → test section)
+predict:
+  stitch_strategy: center  # center | average
+
+# ── MIDI evaluation ───────────────────────────────────────────────────
+onset_tolerance: 0.05
+# Strict physical-key-release convention (matches the paper's Table 1): the offset
+# must match within the onset tolerance, not mir_eval's lenient max(0.2*dur, 50 ms).
+offset_ratio: 1e-6
+offset_min_tolerance: ${.onset_tolerance}
+velocity_tolerance: 0.1    # for note-with-velocity metrics
+# MIDI offset semantics used when parsing both predicted and GT MIDI.
+# - key_press: default; ignore sustain-pedal extension and evaluate using
+#   physical key-release offsets. This matches PianoVAM key_press labels.
+# - pedal: extend note offsets through sustain pedal (CC64) before scoring.
+#   Use this only when you explicitly want pedal-aware note durations.
+offset_mode: key_press
