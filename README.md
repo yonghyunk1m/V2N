@@ -170,4 +170,12 @@ V2N builds on the **Sight-to-Sound (S2S)** visual feature extractor and the **Co
 
 ## License
 
-The code is released under the **MIT License** (see [LICENSE](LICENSE)). Trained model weights and predicted MIDI are released under **CC BY 4.0**.
+The code is released under the **MIT License** (see [LICENSE](LICENSE)). Trained weights and predicted MIDI follow the license of the data they come from:
+
+| Artifact | Data | License |
+|---|---|---|
+| `v2n_pianovam.safetensors` (release v0.1) | PianoVAM | CC BY-NC 4.0 |
+| `predicted_midi/pianovam_test` | PianoVAM | CC BY-NC 4.0 |
+| `predicted_midi/r3s_test`, `predicted_midi/r3x_test` | R3 | CC BY-NC-SA 4.0 |
+
+See the [PianoVAM](https://huggingface.co/datasets/PianoVAM/PianoVAM_v1) and [R3](https://zenodo.org/records/15921293) dataset licenses.
